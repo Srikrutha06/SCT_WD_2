@@ -1,0 +1,340 @@
+/* =============================================
+   CSS VARIABLES & RESET
+   ============================================= */
+:root {
+  --bg-from:    #e8f0fe;
+  --bg-to:      #fce4ec;
+  --glass:      rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --shadow-soft: 0 8px 32px rgba(80, 80, 180, 0.12);
+  --shadow-deep: 0 24px 64px rgba(80, 80, 180, 0.18);
+
+  --accent:     #5c6bc0;
+  --accent-2:   #e91e63;
+  --eq-from:    #5c6bc0;
+  --eq-to:      #e91e63;
+
+  --num-glass:  rgba(255,255,255,0.45);
+  --fn-glass:   rgba(220,225,255,0.5);
+  --op-glass:   rgba(92,107,192,0.13);
+  --op-text:    #5c6bc0;
+
+  --text-dark:  #1a1a2e;
+  --text-mid:   #555577;
+  --text-light: #9999bb;
+
+  --font-display: 'Nunito', sans-serif;
+  --font-num:     'DM Mono', monospace;
+
+  --radius-card: 28px;
+  --radius-btn:  18px;
+  --btn-size:    70px;
+  --gap:         10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--bg-from) 0%, #f3e8ff 50%, var(--bg-to) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =============================================
+   GOOGLE FONTS  (loaded in HTML)
+   ============================================= */
+
+/* =============================================
+   FLOATING BLOBS
+   ============================================= */
+.scene {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.55;
+  animation: blobDrift 8s ease-in-out infinite alternate;
+}
+.blob--1 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, #c5cae9, #9fa8da);
+  top: -80px; left: -80px;
+  animation-duration: 9s;
+}
+.blob--2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #f8bbd0, #f48fb1);
+  bottom: -60px; right: -60px;
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+.blob--3 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #e1bee7, #ce93d8);
+  top: 50%; left: 60%;
+  animation-duration: 7s;
+}
+
+/* =============================================
+   CALCULATOR CARD
+   ============================================= */
+.calculator {
+  position: relative;
+  z-index: 10;
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 22px 20px 20px;
+  width: calc(var(--btn-size) * 4 + var(--gap) * 3 + 40px);
+  box-shadow: var(--shadow-deep),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  animation: floatIn 0.7s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.calc-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.calc-status {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.calc-status::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: statusBlink 1.6s ease infinite;
+}
+
+/* =============================================
+   DISPLAY
+   ============================================= */
+.display-shell {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 18px;
+  padding: 18px 20px 14px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 2px 8px rgba(80,80,180,0.07),
+              0 2px 8px rgba(255,255,255,0.8);
+}
+
+.display-inner { text-align: right; }
+
+.display-expression {
+  font-family: var(--font-num);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  min-height: 1.3em;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.display-main {
+  font-family: var(--font-num);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease, font-size 0.15s ease;
+}
+.display-main.small  { font-size: 2.1rem; }
+.display-main.xsmall { font-size: 1.5rem; }
+.display-main.error  { color: var(--accent-2); font-size: 1.5rem; font-weight: 600; }
+
+/* =============================================
+   BUTTON GRID
+   ============================================= */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--btn-size));
+  grid-template-rows: repeat(5, var(--btn-size));
+  gap: var(--gap);
+}
+
+/* Base button */
+.btn {
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255,255,255,0.7);
+}
+
+.btn:active { transform: scale(0.92); }
+
+/* Shimmer on hover */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.35s ease;
+}
+.btn:hover::before { left: 160%; }
+
+/* ── Function buttons ── */
+.btn--fn {
+  background: var(--fn-glass);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(92,107,192,0.1);
+}
+.btn--fn:hover {
+  background: rgba(197,202,233,0.65);
+  box-shadow: 0 4px 16px rgba(92,107,192,0.18);
+}
+
+/* ── Number buttons ── */
+.btn--num {
+  background: var(--num-glass);
+  backdrop-filter: blur(8px);
+  color: var(--text-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.btn--num:hover {
+  background: rgba(255,255,255,0.75);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* Wide 0 */
+.btn--wide {
+  grid-column: span 2;
+  border-radius: var(--radius-btn);
+  text-align: left;
+  padding-left: 26px;
+  font-size: 1.05rem;
+}
+
+/* ── Operator buttons ── */
+.btn--op {
+  background: var(--op-glass);
+  backdrop-filter: blur(8px);
+  color: var(--op-text);
+  font-size: 1.3rem;
+  box-shadow: 0 2px 8px rgba(92,107,192,0.1);
+  border: 1px solid rgba(92,107,192,0.2);
+}
+.btn--op:hover {
+  background: rgba(92,107,192,0.2);
+  box-shadow: 0 4px 16px rgba(92,107,192,0.2);
+}
+.btn--op.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(92,107,192,0.4);
+}
+
+/* ── Equals button ── */
+.btn--eq {
+  background: linear-gradient(135deg, var(--eq-from), var(--eq-to));
+  color: #fff;
+  font-size: 1.4rem;
+  border: none;
+  box-shadow: 0 6px 24px rgba(92,107,192,0.35);
+  transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn--eq:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 30px rgba(92,107,192,0.45);
+}
+.btn--eq:active {
+  transform: scale(0.91);
+  box-shadow: 0 3px 10px rgba(92,107,192,0.2);
+}
+
+/* =============================================
+   KEYBOARD HINT
+   ============================================= */
+.kb-hint {
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes blobDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-7px); }
+  40%     { transform: translateX(7px); }
+  60%     { transform: translateX(-4px); }
+  80%     { transform: translateX(4px); }
+}
+.display-shell.shake { animation: shake 0.35s ease; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 420px) {
+  :root { --btn-size: 62px; --gap: 8px; }
+  .display-main { font-size: 2.4rem; }
+}

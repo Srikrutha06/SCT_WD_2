@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALC — Task 02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="scene">
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="blob blob--3"></div>
+
+    <!-- Calculator shell -->
+    <div class="calculator" id="calculator">
+
+      <!-- Header label -->
+      <div class="calc-header">
+        <span class="calc-label">// TASK-02</span>
+        <span class="calc-status" id="calcStatus">READY</span>
+      </div>
+
+      <!-- Display -->
+      <div class="display-shell">
+        <div class="display-inner">
+          <div class="display-expression" id="expression">&nbsp;</div>
+          <div class="display-main" id="display">0</div>
+        </div>
+        <div class="display-corner tl"></div>
+        <div class="display-corner tr"></div>
+        <div class="display-corner bl"></div>
+        <div class="display-corner br"></div>
+      </div>
+
+      <!-- Button grid -->
+      <div class="btn-grid">
+
+        <!-- Row 1 -->
+        <button class="btn btn--fn" data-action="clear" id="clearBtn">AC</button>
+        <button class="btn btn--fn" data-action="sign">+/-</button>
+        <button class="btn btn--fn" data-action="percent">%</button>
+        <button class="btn btn--op" data-action="operator" data-value="÷">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn--num" data-action="digit" data-value="7">7</button>
+        <button class="btn btn--num" data-action="digit" data-value="8">8</button>
+        <button class="btn btn--num" data-action="digit" data-value="9">9</button>
+        <button class="btn btn--op" data-action="operator" data-value="×">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn--num" data-action="digit" data-value="4">4</button>
+        <button class="btn btn--num" data-action="digit" data-value="5">5</button>
+        <button class="btn btn--num" data-action="digit" data-value="6">6</button>
+        <button class="btn btn--op" data-action="operator" data-value="−">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn--num" data-action="digit" data-value="1">1</button>
+        <button class="btn btn--num" data-action="digit" data-value="2">2</button>
+        <button class="btn btn--num" data-action="digit" data-value="3">3</button>
+        <button class="btn btn--op" data-action="operator" data-value="+">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn--num btn--wide" data-action="digit" data-value="0">0</button>
+        <button class="btn btn--num" data-action="decimal">.</button>
+        <button class="btn btn--eq" data-action="equals">=</button>
+
+      </div>
+
+      <!-- Keyboard hint -->
+      <div class="kb-hint">⌨ keyboard supported</div>
+
+    </div>
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
